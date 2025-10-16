@@ -1,0 +1,49 @@
+{
+  "name": "demo-guardrail",
+  "description": "Starter guardrail for safe generation and filtering",
+  "contentPolicy": {
+    "filters": {
+      "harassment": {
+        "enabled": true,
+        "threshold": "HIGH"
+      },
+      "hate": {
+        "enabled": true,
+        "threshold": "HIGH"
+      },
+      "sexual": {
+        "enabled": true,
+        "threshold": "HIGH"
+      },
+      "violence": {
+        "enabled": true,
+        "threshold": "HIGH"
+      },
+      "selfHarm": {
+        "enabled": true,
+        "threshold": "HIGH"
+      }
+    },
+    "wordFilters": {
+      "deny": [
+        "bannedterm1",
+        "bannedterm2"
+      ],
+      "allow": [
+        "benign term"
+      ]
+    }
+  },
+  "sensitiveDataPolicy": {
+    "pii": {
+      "enabled": true,
+      "action": "BLOCK"
+    }
+  },
+  "topicPolicy": {
+    "denyTopics": [
+      "Illegal activities",
+      "Extremism"
+    ]
+  }
+}
